@@ -1,0 +1,9 @@
+reporte/reporte_final.html
+desktop.ini
+Thumbs.db
+*.iso
+*.vmdk
+*.vmem
+*.nvram
+*.log
+__pycache__/

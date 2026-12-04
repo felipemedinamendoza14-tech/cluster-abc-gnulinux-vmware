@@ -1,0 +1,264 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reporte Técnico — Clúster Beowulf ABC GNU/Linux</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.5pt; color: #1f2933; line-height: 1.45; margin: 0; }
+  h1, h2, h3 { color: #1a237e; margin: 0; }
+  h2 { font-size: 15pt; border-bottom: 2.5px solid #3949ab; padding-bottom: 4px; margin: 22px 0 10px; break-after: avoid; }
+  h3 { font-size: 12pt; margin: 16px 0 6px; color: #283593; break-after: avoid; }
+  p { margin: 6px 0; text-align: justify; }
+  code, pre { font-family: Consolas, "Courier New", monospace; }
+  code { background: #eef0f6; padding: 0 3px; border-radius: 3px; font-size: 9.5pt; }
+  pre { background: #f5f6fa; border: 1px solid #d5d9e6; border-left: 4px solid #3949ab; padding: 8px 10px; font-size: 8.4pt; line-height: 1.35; white-space: pre-wrap; margin: 6px 0 10px; break-inside: avoid; }
+  pre.long { break-inside: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 9.5pt; break-inside: avoid; }
+  th, td { border: 1px solid #c5cae9; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #e8eaf6; color: #1a237e; }
+  figure { margin: 10px 0 14px; text-align: center; break-inside: avoid; }
+  figure img { max-width: 92%; border: 1px solid #b0b8c9; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  figure.half img { max-width: 78%; }
+  figcaption { font-size: 9pt; color: #455a64; margin-top: 5px; text-align: center; }
+  figcaption b { color: #1a237e; }
+  .page { break-before: page; }
+  .note { background: #fff8e1; border-left: 4px solid #f9a825; padding: 6px 10px; margin: 8px 0; font-size: 9.5pt; }
+  .ok { background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 6px 10px; margin: 8px 0; font-size: 9.5pt; }
+  .inc { border: 1px solid #c5cae9; border-radius: 6px; padding: 8px 12px; margin: 10px 0; break-inside: avoid; }
+  .inc h4 { margin: 0 0 4px; color: #ad1457; font-size: 11pt; }
+  .inc p { margin: 3px 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid2 figure { margin: 4px 0; } .grid2 figure img { max-width: 100%; }
+
+  /* Portada */
+  .cover { height: 257mm; display: flex; flex-direction: column; text-align: center; }
+  .cover .inst { font-size: 20pt; font-weight: 700; color: #1a237e; margin-top: 6mm; letter-spacing: .5px; }
+  .cover .dep { font-size: 12.5pt; color: #37474f; margin-top: 2mm; }
+  .cover .bar { height: 4px; background: linear-gradient(90deg, #1a237e, #3949ab, #ad1457); margin: 8mm 20mm; border-radius: 2px; }
+  .cover .tipo { font-size: 12pt; color: #546e7a; text-transform: uppercase; letter-spacing: 2px; }
+  .cover .titulo { font-size: 23pt; font-weight: 700; color: #1a237e; margin: 4mm 12mm 2mm; line-height: 1.2; }
+  .cover .sub { font-size: 13pt; color: #37474f; }
+  .cover table { width: 82%; margin: 10mm auto 0; font-size: 11pt; }
+  .cover table th { width: 38%; }
+  .cover .host { width: 82%; margin: 6mm auto 0; font-size: 10pt; }
+  .cover .host th { background: #fce4ec; color: #ad1457; }
+  .cover .fecha { margin-top: auto; font-size: 11pt; color: #455a64; }
+</style>
+</head>
+<body>
+
+<!-- ======================= PORTADA ======================= -->
+<section class="cover">
+  <div class="inst">INSTITUTO TECNOLÓGICO DE COLIMA</div>
+  <div class="dep">Departamento de Sistemas y Computación</div>
+  <div class="bar"></div>
+  <div class="tipo">Reporte Técnico de Práctica · Actividad 4.2</div>
+  <div class="titulo">Despliegue de un clúster Beowulf virtualizado con ABC GNU/Linux, arranque PXE y cómputo paralelo con MPI</div>
+  <div class="sub">Tema 4: Procesamiento Paralelo</div>
+  <table>
+    <tr><th>Asignatura</th><td>Arquitectura de Computadoras (SCD-1003)</td></tr>
+    <tr><th>Alumno</th><td>{{NOMBRE}}</td></tr>
+    <tr><th>Número de control</th><td>{{CONTROL}}</td></tr>
+    <tr><th>Carrera / Grupo</th><td>{{CARRERA}}</td></tr>
+    <tr><th>Docente</th><td>{{DOCENTE}}</td></tr>
+    <tr><th>Modalidad</th><td>Individual</td></tr>
+  </table>
+  <table class="host">
+    <tr><th colspan="2" style="text-align:center">Especificaciones del equipo anfitrión (Host)</th></tr>
+    <tr><th>Equipo</th><td>Laptop MACHENIKE L16P</td></tr>
+    <tr><th>Procesador</th><td>AMD Ryzen 7 7735H with Radeon Graphics — 8 núcleos / 16 hilos, virtualización AMD-V habilitada</td></tr>
+    <tr><th>Memoria RAM</th><td>24 GB (23.2 GB utilizables)</td></tr>
+    <tr><th>Almacenamiento</th><td>Unidad C: (sistema) y unidad E: (VMs en <code>E:\ClusterABC</code>, 242 GB libres)</td></tr>
+    <tr><th>Sistema operativo</th><td>Microsoft Windows 11 Pro 64 bits, versión 10.0.26200</td></tr>
+    <tr><th>Hipervisor</th><td>VMware Workstation Pro 26.0.0 (build 25388281)</td></tr>
+    <tr><th>Imagen utilizada</th><td>ABC_GNULinux_1.0rev2_x86.iso — MD5 8372589d7a54a602094255862b60aa1e (verificado)</td></tr>
+  </table>
+  <div class="fecha">Colima, Colima · 4 de diciembre de 2026</div>
+</section>
+
+<!-- ======================= 1. INTRODUCCIÓN ======================= -->
+<section class="page">
+<h2>1. Objetivo e introducción</h2>
+<p>El objetivo de la práctica es implementar, configurar y validar un entorno de procesamiento paralelo virtualizado mediante un clúster tipo <b>Beowulf</b>: un nodo maestro que aprovisiona por red a nodos de cómputo sin disco, y la ejecución distribuida de un programa con <b>MPI</b>.</p>
+<p>Se utilizó <b>ABC GNU/Linux 1.0rev2</b> (<i>Automated Beowulf Cluster</i>, Universidad del País Vasco), una distribución basada en Ubuntu 9.04 de 32 bits que ya incluye preconfigurados los servicios de un clúster: servidor DHCP, TFTP con PXELINUX, NFS para la raíz de los nodos, SSH sin contraseña, el gestor de procesos LAM/MPI y el monitor Ganglia. El hipervisor fue <b>VMware Workstation Pro 26</b> sobre Windows 11.</p>
+
+<h3>1.1 Resumen de la arquitectura desplegada</h3>
+<table>
+  <tr><th>Máquina virtual</th><th>Rol</th><th>vCPU / RAM / Disco</th><th>Red</th><th>IP / hostname</th></tr>
+  <tr><td>ABC-Master</td><td>Nodo maestro (frontend)</td><td>2 / 2048 MB / 20 GB IDE</td><td>Adaptador 1: segmento LAN "ClusterABC" (eth0)<br>Adaptador 2: NAT VMnet8 (eth1)</td><td>192.168.0.1 (fija) · master<br>192.168.118.132 (DHCP NAT)</td></tr>
+  <tr><td>ABC-Nodo1</td><td>Nodo de cómputo</td><td>1 / 1024 MB / sin disco</td><td>Adaptador 1: segmento LAN "ClusterABC" · PXE</td><td>192.168.0.3 (DHCP) · node3</td></tr>
+  <tr><td>ABC-Nodo2</td><td>Nodo de cómputo</td><td>1 / 1024 MB / sin disco</td><td>Adaptador 1: segmento LAN "ClusterABC" · PXE</td><td>192.168.0.4 (DHCP) · node4</td></tr>
+</table>
+<div class="note"><b>Nota sobre el direccionamiento.</b> El enunciado sugiere la red 192.168.100.0/24 y el NAT como Adaptador 1. ABC GNU/Linux trae fijo su servidor DHCP, la configuración PXE (<code>nfsroot=192.168.0.1</code>) y la exportación NFS para la red <b>192.168.0.0/24</b> en la <b>primera</b> interfaz (eth0), y usa la segunda (eth1) para Internet. Por eso el Adaptador 1 se conectó a la red interna y el Adaptador 2 al NAT; cambiar la red habría implicado reconfigurar DHCP, PXE, NFS y la imagen de los nodos. La separación de red interna y externa que pide la práctica se cumple igual (ver incidencia 1 de la bitácora).</div>
+
+<!-- ======================= 2. TOPOLOGÍA ======================= -->
+<h2>2. Diagrama de topología virtual</h2>
+<p>El diagrama se elaboró en formato <b>draw.io</b> (archivo <code>reporte/topologia.drawio</code>, editable en diagrams.net). Muestra las tres máquinas virtuales, sus adaptadores, direcciones MAC e IP, las dos redes (segmento LAN aislado y NAT) y los protocolos que intervienen: PXE/DHCP, TFTP, NFS, SSH, MPI y Ganglia.</p>
+<figure><img src="topologia.png" alt="Topología"><figcaption><b>Figura 1.</b> Topología virtual del clúster: MVs, adaptadores, direccionamiento y protocolos.</figcaption></figure>
+</section>
+
+<!-- ======================= 3. HIPERVISOR ======================= -->
+<section class="page">
+<h2>3. Desarrollo y evidencia paso a paso</h2>
+<h3>3.1 Creación de las MVs, adaptadores de red y orden de arranque en VMware</h3>
+<p>Se crearon tres MVs en <code>E:\ClusterABC</code>. La red interna se implementó con un <b>segmento LAN de VMware</b> (<i>LAN Segment</i>, <code>connectionType = "pvn"</code>): un switch virtual sin conexión con el anfitrión ni con Internet y sin DHCP propio de VMware, de modo que el único servidor DHCP de esa red es el maestro. El maestro tiene además un segundo adaptador en <b>NAT (VMnet8)</b> para acceso externo y administración. Las tarjetas son Intel E1000, cuya ROM de VMware incluye el agente de arranque PXE. Se asignaron MAC estáticas para identificar a cada nodo en las concesiones DHCP.</p>
+<p>El orden de arranque se fijó en la BIOS virtual (<code>bios.bootOrder</code>): el maestro arranca desde disco (durante la instalación arrancó desde el CD), y los nodos, que no tienen disco, arrancan <b>desde la red (PXE) como primera y única opción</b>.</p>
+<pre>ABC-Master.vmx                                 ABC-Nodo1.vmx / ABC-Nodo2.vmx
+  memsize = "2048"   numvcpus = "2"              memsize = "1024"   numvcpus = "1"
+  ide0:0.fileName = "ABC-Master.vmdk"  (20 GB)    (sin disco duro)
+  ide1:0.fileName = "ABC_GNULinux_1.0rev2_x86.iso"
+  ethernet0.connectionType = "pvn"   (LAN seg.)   ethernet0.connectionType = "pvn"  (LAN seg.)
+  ethernet0.virtualDev     = "e1000"              ethernet0.virtualDev     = "e1000"
+  ethernet0.address        = "00:50:56:3A:BC:01"  ethernet0.address = "00:50:56:3A:BC:11" / ":12"
+  ethernet1.connectionType = "nat"   (VMnet8)
+  ethernet1.address        = "00:50:56:3A:BC:02"
+  bios.bootOrder = "hdd,cdrom"                    bios.bootOrder = "ethernet0"   (PXE primero)
+  rtc.diffFromUTC = "0"                           rtc.diffFromUTC = "0"</pre>
+<!--HIPERVISOR_CAPTURAS-->
+<figure><img src="../capturas/30-vmware-3-vms-encendidas.png" alt="VMware"><figcaption><b>Figura 5.</b> VMware Workstation con las tres MVs del clúster (ABC-Master, ABC-Nodo1, ABC-Nodo2) en ejecución; en la consola del maestro se ve el monitor Ganglia con node3, node4 y master.</figcaption></figure>
+</section>
+
+<!-- ======================= 3.2 INSTALACIÓN ======================= -->
+<section class="page">
+<h3>3.2 Instalación de ABC GNU/Linux en el nodo maestro</h3>
+<p>Se verificó la integridad de la ISO con MD5 antes de usarla. Al arrancar el maestro desde el CD, el menú de ISOLINUX indica que el clúster espera <b>usuario, contraseña y hostname "master"</b>. Se eligió la opción <code>install</code> para instalar el sistema en el disco virtual con el instalador gráfico (Ubiquity).</p>
+<div class="grid2">
+  <figure><img src="../capturas/03-arranque-iso-abc.png"><figcaption><b>Figura 6.</b> Menú de arranque de la ISO de ABC GNU/Linux.</figcaption></figure>
+  <figure><img src="../capturas/04-boot-install.png"><figcaption><b>Figura 7.</b> Se teclea <code>install</code> para instalar en disco.</figcaption></figure>
+  <figure><img src="../capturas/05-instalador-idioma.png"><figcaption><b>Figura 8.</b> Paso 1: idioma Español.</figcaption></figure>
+  <figure><img src="../capturas/06-instalador-zona-horaria.png"><figcaption><b>Figura 9.</b> Paso 2: zona horaria America/Mexico_City.</figcaption></figure>
+  <figure><img src="../capturas/07-instalador-teclado.png"><figcaption><b>Figura 10.</b> Paso 3: distribución de teclado Latin American.</figcaption></figure>
+  <figure><img src="../capturas/08-instalador-disco.png"><figcaption><b>Figura 11.</b> Paso 4: se usa todo el disco virtual de 20 GB (ext3 + swap).</figcaption></figure>
+  <figure><img src="../capturas/09-instalador-usuario.png"><figcaption><b>Figura 12.</b> Paso 5: usuario <code>master</code>, equipo <code>master</code>, inicio automático.</figcaption></figure>
+  <figure><img src="../capturas/10-instalador-resumen.png"><figcaption><b>Figura 13.</b> Paso 7: resumen antes de instalar.</figcaption></figure>
+  <figure><img src="../capturas/11-instalando.png"><figcaption><b>Figura 14.</b> Copia de archivos al disco.</figcaption></figure>
+  <figure><img src="../capturas/12-instalacion-completa.png"><figcaption><b>Figura 15.</b> Instalación completada.</figcaption></figure>
+</div>
+<p>Al terminar se cambió el orden de arranque del maestro a disco duro y se desconectó la ISO.</p>
+</section>
+
+<!-- ======================= 3.3 RED Y SERVICIOS ======================= -->
+<section class="page">
+<h3>3.3 Configuración de red y servicios del nodo maestro</h3>
+<p>Después del primer arranque desde disco se comprobó la asignación de interfaces: <b>eth0 = 192.168.0.1/24</b> (red interna del clúster, fija) y <b>eth1 = 192.168.118.132</b> (NAT, por DHCP de VMware, con la ruta por defecto hacia 192.168.118.2). El panel superior muestra el usuario <code>master</code> y la fecha del sistema.</p>
+<figure><img src="../capturas/13-maestro-red-eth0-eth1.png"><figcaption><b>Figura 16.</b> <code>hostname</code>, <code>date</code>, <code>ifconfig eth0</code>, <code>ifconfig eth1</code> y tabla de rutas del maestro.</figcaption></figure>
+<p>Se verificó que los servicios esenciales del clúster estuvieran activos y escuchando en sus puertos: DHCP (<code>dhcpd3</code>, UDP 67) atendiendo solo en eth0, TFTP (<code>in.tftpd</code>, UDP 69) sirviendo <code>/tftpboot</code>, NFS (<code>nfsd</code>, <code>rpc.mountd</code>, <code>portmap</code>; 2049 y 111) exportando <code>/node/nfs/node</code> y <code>/home/master</code>, SSH (TCP 22), DNS (<code>named</code>) y Ganglia (<code>gmond</code>/<code>gmetad</code>).</p>
+<figure><img src="../capturas/14-maestro-servicios-dhcp-tftp-nfs-ssh.png"><figcaption><b>Figura 17.</b> Procesos y puertos de DHCP, TFTP, NFS, SSH, DNS y Ganglia; exportaciones NFS y archivos PXE.</figcaption></figure>
+</section>
+
+<section>
+<p>La configuración de DHCP declara la subred 192.168.0.0/24 con rango .2–.254, entrega el archivo de arranque <code>pxelinux.0</code> y la ruta raíz NFS. El archivo <code>pxelinux.cfg/default</code> indica el kernel y el initrd que descargan los nodos por TFTP. Las concesiones muestran que cada nodo recibió su IP según su MAC.</p>
+<figure><img src="../capturas/15-maestro-dhcp-pxe-config.png"><figcaption><b>Figura 18.</b> <code>dhcpd.conf</code>, concesiones entregadas a los nodos (MAC :11 → .3 y :12 → .4) y configuración de PXELINUX.</figcaption></figure>
+
+<h3>3.4 Ajustes realizados antes de encender los nodos</h3>
+<p>Sobre la imagen que comparten los nodos (<code>/node/nfs/node</code>) y el maestro se hicieron tres ajustes; los archivos originales se guardaron con extensión <code>.orig</code>:</p>
+<table>
+  <tr><th>Archivo</th><th>Cambio</th><th>Motivo</th></tr>
+  <tr><td><code>/node/nfs/node/etc/rc.local</code></td><td>Asigna a cada nodo el nombre <code>node&lt;último octeto de su IP&gt;</code></td><td>Todos los nodos comparten la misma raíz y se llamaban <code>node</code>; LAM/MPI guarda su sesión por hostname y nodos con el mismo nombre se pisan entre sí.</td></tr>
+  <tr><td><code>/etc/hosts</code> (maestro y nodos)</td><td>Nombres <code>master</code> y <code>node2</code>…<code>node20</code> con sus IPs 192.168.0.x</td><td>Resolución de nombres local e inmediata; el <code>resolv.conf</code> de ABC apunta a DNS de España que no son alcanzables.</td></tr>
+  <tr><td><code>/node/nfs/node/etc/timezone</code> y <code>localtime</code></td><td>America/Mexico_City</td><td>La imagen de los nodos venía con Europe/Madrid.</td></tr>
+</table>
+<pre>#!/bin/sh -e
+# rc.local de los nodos: cada nodo toma el nombre nodeN segun el ultimo octeto de su IP
+IP=$(/sbin/ip -4 addr show eth0 | sed -n 's/.*inet \([0-9.]*\).*/\1/p' | head -1)
+[ -n "$IP" ] &amp;&amp; /bin/hostname node${IP##*.}
+exit 0</pre>
+</section>
+
+<!-- ======================= 3.5 PXE ======================= -->
+<section>
+<h3>3.5 Aprovisionamiento de los nodos de cómputo por red (PXE)</h3>
+<p>Al encender cada nodo, la ROM PXE de la tarjeta Intel E1000 solicita una dirección por DHCP mostrando su MAC. El maestro responde con la IP, la dirección del servidor TFTP y el nombre del archivo de arranque. PXELINUX busca su configuración (por GUID, por MAC, por IP en hexadecimal y al final <code>default</code>) y descarga el kernel <code>vmlinuz-2.6.27-17-generic</code> y su initrd por TFTP. Después el kernel monta su sistema de archivos raíz por NFS desde <code>192.168.0.1:/node/nfs/node</code>.</p>
+<div class="grid2">
+  <figure><img src="../capturas/20-nodo1-pxe-dhcp.png"><figcaption><b>Figura 19.</b> Nodo 1: arranque por red del Intel E1000, MAC 00:50:56:3A:BC:11 solicitando DHCP.</figcaption></figure>
+  <figure><img src="../capturas/21-nodo1-pxe-tftp-kernel.png"><figcaption><b>Figura 20.</b> Nodo 1: IP 192.168.0.3 recibida; PXELINUX descarga kernel e initrd por TFTP.</figcaption></figure>
+  <figure><img src="../capturas/23-nodo2-pxe-tftp-kernel.png"><figcaption><b>Figura 21.</b> Nodo 2: IP 192.168.0.4 (MAC :12) y carga de kernel e initrd por TFTP.</figcaption></figure>
+  <figure><img src="../capturas/22-nodo1-arrancado-node3.png"><figcaption><b>Figura 22.</b> Nodo 1 arrancado sin disco: servicios iniciados y prompt <code>node3 login</code>.</figcaption></figure>
+</div>
+<figure class="half"><img src="../capturas/24-nodo2-arrancado.png"><figcaption><b>Figura 23.</b> Nodo 2 arrancado sin disco: <code>node4 login</code>. El nombre único proviene del <code>rc.local</code> modificado.</figcaption></figure>
+</section>
+
+<!-- ======================= 3.6 MONITOREO ======================= -->
+<section>
+<h3>3.6 Verificación de nodos activos (monitoreo del clúster)</h3>
+<p>Cada nodo, al arrancar, agrega su IP al archivo compartido <code>/home/master/clusterhosts</code> (script <code>S99clusterIPsAdd</code> de ABC). Desde la terminal del maestro se comprobó que los tres equipos están registrados, que hay acceso <b>SSH sin contraseña</b> a cada nodo (con su hostname, IP y tiempo encendido) y que los nodos tienen montada su raíz y <code>/home/master</code> por NFS.</p>
+<figure><img src="../capturas/25-nodos-activos-ssh-nfs.png"><figcaption><b>Figura 24.</b> <code>~/clusterhosts</code> con 192.168.0.1, .3 y .4; SSH sin contraseña a node3 y node4; montajes NFS en el nodo.</figcaption></figure>
+<p>El comando de monitoreo del gestor de recursos LAM/MPI es <code>lamnodes</code>, que lista los nodos donde se inició el demonio <code>lamd</code> tras <code>lamboot</code>: <b>n0 master, n1 node3, n2 node4</b> (Figura 26). Además, el monitor gráfico <b>Ganglia</b> del escritorio ("Cluster Monitor") reporta <b>3 hosts activos y 0 caídos</b>, 4 CPU y 3.9 GB de memoria en total.</p>
+<div class="grid2">
+  <figure><img src="../capturas/28-ganglia-monitor-3-hosts.png"><figcaption><b>Figura 25a.</b> Ganglia: <i>Hosts up: 3, Hosts down: 0</i>.</figcaption></figure>
+  <figure><img src="../capturas/29-ganglia-vista-fisica.png"><figcaption><b>Figura 25b.</b> Ganglia, vista física: master, node3 y node4 con su carga.</figcaption></figure>
+</div>
+</section>
+
+<!-- ======================= 4. MPI ======================= -->
+<section class="page">
+<h2>4. Prueba de cómputo paralelo con MPI</h2>
+<p>Se programó en C el cálculo de π por integración numérica de 4/(1+x²) entre 0 y 1 con la regla del punto medio. El proceso 0 difunde el número de intervalos con <code>MPI_Bcast</code>; cada proceso suma los intervalos que le tocan en reparto cíclico (r, r+p, r+2p, …) y el proceso 0 junta las sumas parciales con <code>MPI_Reduce</code>. Cada proceso imprime su hostname y su IP del clúster, lo que evidencia en qué nodo se ejecutó.</p>
+<div class="note"><b>Implementación MPI.</b> En ABC 1.0rev2, <code>mpicc</code> y <code>mpirun</code> corresponden a <b>LAM/MPI 7.1.2</b> (también viene Open MPI 1.3, pero su versión no coincide entre el maestro y la imagen de los nodos). Se usó LAM/MPI, que implementa el estándar MPI-2; el código fuente es MPI estándar y compila igual con Open MPI o MPICH.</div>
+<h3>4.1 Código fuente (pi_mpi.c)</h3>
+<pre class="long">{{CODIGO}}</pre>
+</section>
+
+<section>
+<h3>4.2 Arranque del entorno LAM/MPI y compilación</h3>
+<pre>lamboot -v ~/clusterhosts      # inicia lamd en master, node3 y node4 (vía SSH sin contraseña)
+lamnodes                       # lista los nodos activos del entorno MPI
+mpicc pi_mpi.c -o pi_mpi -lm   # compila con el wrapper de MPI
+mpirun -np 1 ./pi_mpi 600000000
+mpirun -np 3 ./pi_mpi 600000000   # un proceso por nodo</pre>
+<figure><img src="../capturas/26-lamboot-lamnodes-mpicc.png"><figcaption><b>Figura 26.</b> <code>lamboot -v</code> arranca los tres nodos, <code>lamnodes</code> muestra n0 master, n1 node3 y n2 node4, y <code>mpicc</code> genera el ejecutable <code>pi_mpi</code>.</figcaption></figure>
+<h3>4.3 Ejecución y resultados</h3>
+<figure><img src="../capturas/27-mpirun-pi-1-vs-3-procesos.png"><figcaption><b>Figura 27.</b> Ejecución con 1 proceso (solo master) y con 3 procesos repartidos en <b>master (192.168.0.1), node3 (192.168.0.3) y node4 (192.168.0.4)</b>. Cada nodo reporta su hostname, sus intervalos y su suma parcial.</figcaption></figure>
+<table>
+  <tr><th>Procesos</th><th>Nodos</th><th>Intervalos por proceso</th><th>π calculado</th><th>Error</th><th>Tiempo</th><th>Aceleración</th><th>Eficiencia</th></tr>
+  <tr><td>1</td><td>master</td><td>600 000 000</td><td>3.1415926535898229</td><td>2.98×10⁻¹⁴</td><td>5.378 s</td><td>1.00×</td><td>100 %</td></tr>
+  <tr><td>3</td><td>master, node3, node4</td><td>200 000 000</td><td>3.1415926535895773</td><td>2.16×10⁻¹³</td><td>1.828 s</td><td><b>2.94×</b></td><td><b>98 %</b></td></tr>
+</table>
+<div class="ok">Con tres procesos distribuidos el cálculo fue <b>2.94 veces más rápido</b> (5.378 s → 1.828 s), con eficiencia de 98 %, muy cerca de la aceleración ideal de 3×. Esto se debe a que el problema es casi totalmente paralelo: solo hay dos comunicaciones (un <code>MPI_Bcast</code> al inicio y un <code>MPI_Reduce</code> al final) frente a 200 millones de iteraciones por proceso. Los tres resultados parciales (≈1.0471975) suman π con un error del orden de 10⁻¹³; la pequeña diferencia con 1 proceso se debe al distinto orden de las sumas de punto flotante.</div>
+</section>
+
+<!-- ======================= 5. BITÁCORA ======================= -->
+<section class="page">
+<h2>5. Bitácora de resolución de problemas</h2>
+
+<div class="inc"><h4>Incidencia 1 — La red y el orden de adaptadores del enunciado no coinciden con ABC</h4>
+<p><b>Síntoma:</b> el enunciado propone el NAT como Adaptador 1 y la red interna 192.168.100.0/24 como Adaptador 2. ABC tiene fijos en <code>dhcpd.conf</code>, <code>pxelinux.cfg/default</code> (<code>nfsroot=192.168.0.1</code>), <code>/etc/exports</code> y sus scripts de arranque la red <b>192.168.0.0/24 en eth0</b>, y usa eth1 para Internet.</p>
+<p><b>Solución:</b> el Adaptador 1 (eth0) se conectó al segmento LAN aislado y el Adaptador 2 (eth1) al NAT. Así el DHCP del maestro solo atiende la red interna y no interfiere con el DHCP de VMware. La separación red interna / red externa que pide la práctica se mantiene.</p></div>
+
+<div class="inc"><h4>Incidencia 2 — Reloj de las MVs adelantado o atrasado 6 horas</h4>
+<p><b>Síntoma:</b> tras la instalación, el panel del maestro marcaba 06:19 cuando en el anfitrión eran las 12:19.</p>
+<p><b>Causa:</b> VMware entrega el reloj de la BIOS virtual (RTC) en hora local de Windows, pero Ubuntu lo interpreta como UTC (<code>UTC=yes</code>) y le resta 6 horas al aplicar America/Mexico_City.</p>
+<p><b>Solución:</b> se agregó <code>rtc.diffFromUTC = "0"</code> a los tres <code>.vmx</code> para que el RTC esté en UTC. Desde ese momento maestro y nodos muestran la hora correcta (CST), lo que se ve en todas las capturas posteriores. También se corrigió la zona horaria de la imagen de los nodos, que venía como Europe/Madrid.</p></div>
+
+<div class="inc"><h4>Incidencia 3 — Archivos de configuración vaciados al editar con <code>sudo</code></h4>
+<p><b>Síntoma:</b> al modificar <code>/etc/hosts</code>, <code>/node/nfs/node/etc/hosts</code> y <code>rc.local</code> con <code>echo contraseña | sudo -S tee archivo &lt;&lt;EOF</code>, los tres archivos quedaron con una sola línea: la contraseña. Además <code>cp -n</code> falló (<i>opción incorrecta</i>), así que no se habían creado respaldos.</p>
+<p><b>Causa:</b> la tubería del <code>echo</code> reemplazó al documento <i>here-doc</i> como entrada estándar: <code>sudo -S</code> leyó la contraseña y <code>tee</code> recibió el resto de esa misma tubería. El coreutils de 2009 no tiene la opción <code>-n</code>.</p>
+<p><b>Solución:</b> se escribieron los archivos primero en un directorio temporal como usuario normal y luego se copiaron con <code>sudo cp</code>. Los originales se reconstruyeron a partir de su contenido registrado y se guardaron como <code>.orig</code>. Se verificó el resultado con <code>head</code> antes de continuar.</p></div>
+
+<div class="inc"><h4>Incidencia 4 — <code>lamboot</code> parecía colgado</h4>
+<p><b>Síntoma:</b> la orden <code>lamboot -v ~/clusterhosts 2&gt;&amp;1 | tail -5</code> nunca terminaba.</p>
+<p><b>Causa:</b> <code>lamboot</code> sí había terminado y los demonios <code>lamd</code> corrían en los 3 nodos, pero el <code>lamd</code> local heredó la salida estándar de la tubería y la mantenía abierta, por lo que <code>tail</code> esperaba indefinidamente el fin de archivo.</p>
+<p><b>Solución:</b> ejecutar <code>lamboot</code> redirigiendo su salida a un archivo (<code>&gt; /tmp/lb.log</code>) o sin tubería. Con eso el arranque de LAM en los tres nodos tarda unos 2 segundos.</p></div>
+
+<div class="inc"><h4>Incidencia 5 — Nodos con el mismo hostname al compartir la raíz NFS</h4>
+<p><b>Síntoma esperado:</b> los nodos sin disco montan la misma raíz <code>/node/nfs/node</code>, por lo que todos arrancan con hostname <code>node</code>. LAM/MPI crea su sesión en <code>/tmp/lam-master@&lt;hostname&gt;</code>; con nombres iguales los nodos se sobrescriben la sesión y <code>mpirun</code> se bloquea.</p>
+<p><b>Solución:</b> se reemplazó el <code>rc.local</code> de la imagen de los nodos para asignar <code>node&lt;último octeto&gt;</code> a partir de la IP de eth0, y se añadieron esos nombres a <code>/etc/hosts</code>. Resultado: node3 y node4 (Figuras 22–24), y <code>lamnodes</code> y <code>mpirun</code> funcionan a la primera.</p></div>
+</section>
+
+<!-- ======================= 6. CONCLUSIÓN ======================= -->
+<section>
+<h2>6. Conclusión personal</h2>
+<p>{{CONCLUSION}}</p>
+
+<h2>7. Referencias</h2>
+<p style="font-size:9.5pt">[1] I. Castaños Chavarri, <i>ABC GNU/Linux — Automated Beowulf Cluster</i>, Dpto. de Ingeniería de Sistemas y Automática, Universidad del País Vasco (UPV/EHU).<br>
+[2] LAM/MPI Team, <i>LAM/MPI User's Guide, version 7.1</i>, Indiana University.<br>
+[3] H. P. Anvin, <i>PXELINUX — Network boot with SYSLINUX</i>, The Syslinux Project.<br>
+[4] VMware, <i>VMware Workstation Pro Documentation: LAN Segments and Virtual Networking</i>.<br>
+[5] T. Sterling, D. Becker et al., <i>How to Build a Beowulf: A Guide to the Implementation and Application of PC Clusters</i>, MIT Press, 1999.</p>
+</section>
+
+</body>
+</html>
