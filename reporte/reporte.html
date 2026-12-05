@@ -4,67 +4,63 @@
 <meta charset="utf-8">
 <title>Reporte Técnico — Clúster Beowulf ABC GNU/Linux</title>
 <style>
-  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  @page { size: Letter; margin: 25mm 25mm 25mm 25mm; }
   * { box-sizing: border-box; }
-  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; font-size: 10.5pt; color: #1f2933; line-height: 1.45; margin: 0; }
-  h1, h2, h3 { color: #1a237e; margin: 0; }
-  h2 { font-size: 15pt; border-bottom: 2.5px solid #3949ab; padding-bottom: 4px; margin: 22px 0 10px; break-after: avoid; }
-  h3 { font-size: 12pt; margin: 16px 0 6px; color: #283593; break-after: avoid; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 11.5pt; color: #000; line-height: 1.4; margin: 0; }
+  h1, h2, h3 { color: #000; margin: 0; }
+  h2 { font-size: 15pt; border-bottom: 1px solid #000; padding-bottom: 3px; margin: 22px 0 10px; break-after: avoid; }
+  h3 { font-size: 12.5pt; margin: 16px 0 6px; break-after: avoid; }
   p { margin: 6px 0; text-align: justify; }
   code, pre { font-family: Consolas, "Courier New", monospace; }
-  code { background: #eef0f6; padding: 0 3px; border-radius: 3px; font-size: 9.5pt; }
-  pre { background: #f5f6fa; border: 1px solid #d5d9e6; border-left: 4px solid #3949ab; padding: 8px 10px; font-size: 8.4pt; line-height: 1.35; white-space: pre-wrap; margin: 6px 0 10px; break-inside: avoid; }
+  code { font-size: 9.5pt; }
+  pre { background: #f4f4f4; border: 1px solid #bbb; padding: 8px 10px; font-size: 8.4pt; line-height: 1.35; white-space: pre-wrap; margin: 6px 0 10px; break-inside: avoid; }
   pre.long { break-inside: auto; }
-  table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 9.5pt; break-inside: avoid; }
-  th, td { border: 1px solid #c5cae9; padding: 4px 7px; text-align: left; vertical-align: top; }
-  th { background: #e8eaf6; color: #1a237e; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 10pt; break-inside: avoid; }
+  th, td { border: 1px solid #777; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #e6e6e6; }
   figure { margin: 10px 0 14px; text-align: center; break-inside: avoid; }
-  figure img { max-width: 92%; border: 1px solid #b0b8c9; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+  figure img { max-width: 92%; border: 1px solid #999; }
   figure.half img { max-width: 78%; }
-  figcaption { font-size: 9pt; color: #455a64; margin-top: 5px; text-align: center; }
-  figcaption b { color: #1a237e; }
+  figcaption { font-size: 9.5pt; margin-top: 5px; text-align: center; }
   .page { break-before: page; }
-  .note { background: #fff8e1; border-left: 4px solid #f9a825; padding: 6px 10px; margin: 8px 0; font-size: 9.5pt; }
-  .ok { background: #e8f5e9; border-left: 4px solid #2e7d32; padding: 6px 10px; margin: 8px 0; font-size: 9.5pt; }
-  .inc { border: 1px solid #c5cae9; border-radius: 6px; padding: 8px 12px; margin: 10px 0; break-inside: avoid; }
-  .inc h4 { margin: 0 0 4px; color: #ad1457; font-size: 11pt; }
+  .note, .ok { border: 1px solid #999; padding: 6px 10px; margin: 8px 0; font-size: 10.5pt; }
+  .inc { border: 1px solid #999; padding: 8px 12px; margin: 10px 0; break-inside: avoid; }
+  .inc h4 { margin: 0 0 4px; font-size: 11.5pt; }
   .inc p { margin: 3px 0; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .grid2 figure { margin: 4px 0; } .grid2 figure img { max-width: 100%; }
 
-  /* Portada */
-  .cover { height: 257mm; display: flex; flex-direction: column; text-align: center; }
-  .cover .inst { font-size: 20pt; font-weight: 700; color: #1a237e; margin-top: 6mm; letter-spacing: .5px; }
-  .cover .dep { font-size: 12.5pt; color: #37474f; margin-top: 2mm; }
-  .cover .bar { height: 4px; background: linear-gradient(90deg, #1a237e, #3949ab, #ad1457); margin: 8mm 20mm; border-radius: 2px; }
-  .cover .tipo { font-size: 12pt; color: #546e7a; text-transform: uppercase; letter-spacing: 2px; }
-  .cover .titulo { font-size: 23pt; font-weight: 700; color: #1a237e; margin: 4mm 12mm 2mm; line-height: 1.2; }
-  .cover .sub { font-size: 13pt; color: #37474f; }
-  .cover table { width: 82%; margin: 10mm auto 0; font-size: 11pt; }
-  .cover table th { width: 38%; }
-  .cover .host { width: 82%; margin: 6mm auto 0; font-size: 10pt; }
-  .cover .host th { background: #fce4ec; color: #ad1457; }
-  .cover .fecha { margin-top: auto; font-size: 11pt; color: #455a64; }
+  /* Portada (mismo formato que la portada institucional) */
+  .cover { height: 229mm; display: flex; flex-direction: column; text-align: center; font-weight: bold; }
+  .cover .logos { display: flex; justify-content: space-between; align-items: center; height: 24mm; }
+  .cover .logos .itc { height: 22mm; }
+  .cover .logos .tecnm { height: 24mm; }
+  .cover .tec { font-size: 20pt; margin-top: 8mm; }
+  .cover .campus { font-size: 12pt; margin-top: 2mm; line-height: 1.35; }
+  .cover .materia { font-size: 18pt; margin-top: 12mm; }
+  .cover .tema { font-size: 15pt; margin-top: 3mm; }
+  .cover .titulo { font-size: 14pt; margin: 5mm 6mm 0; line-height: 1.3; }
+  .cover .alumno { font-size: 18pt; margin-top: 10mm; }
+  .cover .control { font-size: 14pt; margin-top: 2mm; }
+  .cover .profe { font-size: 18pt; margin-top: 8mm; }
+  .cover .host { width: 92%; margin: 9mm auto 0; font-size: 9pt; font-weight: normal; line-height: 1.25; }
+  .cover .host th, .cover .host td { padding: 2px 6px; }
+  .cover .fecha { margin-top: auto; text-align: right; font-size: 12pt; font-weight: normal; }
 </style>
 </head>
 <body>
 
 <!-- ======================= PORTADA ======================= -->
 <section class="cover">
-  <div class="inst">INSTITUTO TECNOLÓGICO DE COLIMA</div>
-  <div class="dep">Departamento de Sistemas y Computación</div>
-  <div class="bar"></div>
-  <div class="tipo">Reporte Técnico de Práctica · Actividad 4.2</div>
-  <div class="titulo">Despliegue de un clúster Beowulf virtualizado con ABC GNU/Linux, arranque PXE y cómputo paralelo con MPI</div>
-  <div class="sub">Tema 4: Procesamiento Paralelo</div>
-  <table>
-    <tr><th>Asignatura</th><td>Arquitectura de Computadoras (SCD-1003)</td></tr>
-    <tr><th>Alumno</th><td>{{NOMBRE}}</td></tr>
-    <tr><th>Número de control</th><td>{{CONTROL}}</td></tr>
-    <tr><th>Carrera / Grupo</th><td>{{CARRERA}}</td></tr>
-    <tr><th>Docente</th><td>{{DOCENTE}}</td></tr>
-    <tr><th>Modalidad</th><td>Individual</td></tr>
-  </table>
+  <div class="logos"><img class="itc" src="logo-itcolima.png" alt="IT Colima"><img class="tecnm" src="logo-tecnm.png" alt="TecNM"></div>
+  <div class="tec">TECNOLÓGICO NACIONAL DE MÉXICO</div>
+  <div class="campus">CAMPUS COLIMA<br>Subdirección Académica | Departamento de Sistemas y Computación</div>
+  <div class="materia">Arquitectura de Computadoras (SCD-1003)</div>
+  <div class="tema">Tema 4: Procesamiento Paralelo</div>
+  <div class="titulo">Práctica 4.2: Despliegue de un clúster Beowulf virtualizado con ABC GNU/Linux, arranque PXE y cómputo paralelo con MPI</div>
+  <div class="alumno">Estudiante: {{NOMBRE}}</div>
+  <div class="control">No. de Control: {{CONTROL}}</div>
+  <div class="profe">Profesor: {{DOCENTE}}</div>
   <table class="host">
     <tr><th colspan="2" style="text-align:center">Especificaciones del equipo anfitrión (Host)</th></tr>
     <tr><th>Equipo</th><td>Laptop MACHENIKE L16P</td></tr>
@@ -75,7 +71,7 @@
     <tr><th>Hipervisor</th><td>VMware Workstation Pro 26.0.0 (build 25388281)</td></tr>
     <tr><th>Imagen utilizada</th><td>ABC_GNULinux_1.0rev2_x86.iso — MD5 8372589d7a54a602094255862b60aa1e (verificado)</td></tr>
   </table>
-  <div class="fecha">Colima, Colima · 4 de diciembre de 2026</div>
+  <div class="fecha">Villa de Álvarez, Col., a 4 de diciembre de 2026</div>
 </section>
 
 <!-- ======================= 1. INTRODUCCIÓN ======================= -->
@@ -94,7 +90,7 @@
 <div class="note"><b>Nota sobre el direccionamiento.</b> El enunciado sugiere la red 192.168.100.0/24 y el NAT como Adaptador 1. ABC GNU/Linux trae fijo su servidor DHCP, la configuración PXE (<code>nfsroot=192.168.0.1</code>) y la exportación NFS para la red <b>192.168.0.0/24</b> en la <b>primera</b> interfaz (eth0), y usa la segunda (eth1) para Internet. Por eso el Adaptador 1 se conectó a la red interna y el Adaptador 2 al NAT; cambiar la red habría implicado reconfigurar DHCP, PXE, NFS y la imagen de los nodos. La separación de red interna y externa que pide la práctica se cumple igual (ver incidencia 1 de la bitácora).</div>
 
 <!-- ======================= 2. TOPOLOGÍA ======================= -->
-<h2>2. Diagrama de topología virtual</h2>
+<h2 class="page">2. Diagrama de topología virtual</h2>
 <p>El diagrama se elaboró en formato <b>draw.io</b> (archivo <code>reporte/topologia.drawio</code>, editable en diagrams.net). Muestra las tres máquinas virtuales, sus adaptadores, direcciones MAC e IP, las dos redes (segmento LAN aislado y NAT) y los protocolos que intervienen: PXE/DHCP, TFTP, NFS, SSH, MPI y Ganglia.</p>
 <figure><img src="topologia.png" alt="Topología"><figcaption><b>Figura 1.</b> Topología virtual del clúster: MVs, adaptadores, direccionamiento y protocolos.</figcaption></figure>
 </section>

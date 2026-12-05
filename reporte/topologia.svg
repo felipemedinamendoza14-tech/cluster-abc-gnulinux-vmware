@@ -1,40 +1,40 @@
 ﻿<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" font-family="Segoe UI, Arial, sans-serif">
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#252525"/></marker>
     <filter id="s" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.18"/></filter>
   </defs>
   <rect width="1600" height="1040" fill="#ffffff"/>
-  <text x="800" y="44" text-anchor="middle" font-size="28" font-weight="700" fill="#1a237e">Topología virtual del clúster Beowulf ABC GNU/Linux</text>
-  <text x="800" y="74" text-anchor="middle" font-size="16" fill="#455a64">Práctica 4.2 · Arquitectura de Computadoras (SCD-1003) · Instituto Tecnológico de Colima</text>
+  <text x="800" y="44" text-anchor="middle" font-size="28" font-weight="700" fill="#171717">Topología virtual del clúster Beowulf ABC GNU/Linux</text>
+  <text x="800" y="74" text-anchor="middle" font-size="16" fill="#2f2f2f">Práctica 4.2 · Arquitectura de Computadoras (SCD-1003) · Instituto Tecnológico de Colima</text>
 
   <!-- Internet -->
   <g filter="url(#s)">
-    <ellipse cx="1390" cy="150" rx="140" ry="52" fill="#e3f2fd" stroke="#1e88e5" stroke-width="2"/>
+    <ellipse cx="1390" cy="150" rx="140" ry="52" fill="#fcfcfc" stroke="#3f3f3f" stroke-width="2"/>
   </g>
-  <text x="1390" y="146" text-anchor="middle" font-size="20" font-weight="700" fill="#0d47a1">Internet</text>
-  <text x="1390" y="170" text-anchor="middle" font-size="14" fill="#0d47a1">(red física del anfitrión)</text>
+  <text x="1390" y="146" text-anchor="middle" font-size="20" font-weight="700" fill="#232323">Internet</text>
+  <text x="1390" y="170" text-anchor="middle" font-size="14" fill="#232323">(red física del anfitrión)</text>
 
   <!-- Host -->
-  <rect x="40" y="110" width="1180" height="900" rx="18" fill="#fafafa" stroke="#607d8b" stroke-width="2.5" stroke-dasharray="10 6"/>
-  <text x="64" y="146" font-size="20" font-weight="700" fill="#263238">Equipo anfitrión: MACHENIKE L16P · Windows 11 Pro 64 bits</text>
-  <text x="64" y="172" font-size="15" fill="#455a64">AMD Ryzen 7 7735H (8 núcleos / 16 hilos, AMD-V) · 24 GB RAM · Hipervisor: VMware Workstation Pro 26.0</text>
+  <rect x="40" y="110" width="1180" height="900" rx="18" fill="#fefefe" stroke="#414141" stroke-width="2.5" stroke-dasharray="10 6"/>
+  <text x="64" y="146" font-size="20" font-weight="700" fill="#1a1a1a">Equipo anfitrión: MACHENIKE L16P · Windows 11 Pro 64 bits</text>
+  <text x="64" y="172" font-size="15" fill="#2f2f2f">AMD Ryzen 7 7735H (8 núcleos / 16 hilos, AMD-V) · 24 GB RAM · Hipervisor: VMware Workstation Pro 26.0</text>
 
   <!-- NAT VMnet8 -->
-  <g filter="url(#s)"><rect x="880" y="200" width="300" height="96" rx="12" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/></g>
-  <text x="1030" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="#e65100">VMnet8 · NAT de VMware</text>
-  <text x="1030" y="256" text-anchor="middle" font-size="14" fill="#5d4037">Red 192.168.118.0/24</text>
-  <text x="1030" y="278" text-anchor="middle" font-size="14" fill="#5d4037">Gateway 192.168.118.2 · DHCP de VMware</text>
-  <line x1="1180" y1="230" x2="1252" y2="168" stroke="#f9a825" stroke-width="3" marker-end="url(#a)"/>
+  <g filter="url(#s)"><rect x="880" y="200" width="300" height="96" rx="12" fill="#fefefe" stroke="#444444" stroke-width="2"/></g>
+  <text x="1030" y="232" text-anchor="middle" font-size="18" font-weight="700" fill="#404040">VMnet8 · NAT de VMware</text>
+  <text x="1030" y="256" text-anchor="middle" font-size="14" fill="#272727">Red 192.168.118.0/24</text>
+  <text x="1030" y="278" text-anchor="middle" font-size="14" fill="#272727">Gateway 192.168.118.2 · DHCP de VMware</text>
+  <line x1="1180" y1="230" x2="1252" y2="168" stroke="#444444" stroke-width="3" marker-end="url(#a)"/>
 
   <!-- Master -->
-  <g filter="url(#s)"><rect x="270" y="210" width="580" height="330" rx="14" fill="#e8eaf6" stroke="#3949ab" stroke-width="2.5"/></g>
-  <rect x="270" y="210" width="580" height="44" rx="14" fill="#3949ab"/>
-  <rect x="270" y="236" width="580" height="18" fill="#3949ab"/>
-  <text x="560" y="240" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">VM ABC-Master · hostname: master (Head Node)</text>
-  <text x="292" y="282" font-size="14" fill="#1a237e">2 vCPU · 2048 MB RAM · disco IDE 20 GB · ABC GNU/Linux 1.0rev2 (Ubuntu 9.04)</text>
-  <text x="292" y="304" font-size="14" fill="#1a237e">Kernel 2.6.28-16 · usuario master · zona America/Mexico_City</text>
-  <text x="292" y="336" font-size="15" font-weight="700" fill="#283593">Servicios del clúster:</text>
-  <g font-size="14" fill="#263238">
+  <g filter="url(#s)"><rect x="270" y="210" width="580" height="330" rx="14" fill="#fbfbfb" stroke="#2c2c2c" stroke-width="2.5"/></g>
+  <rect x="270" y="210" width="580" height="44" rx="14" fill="#2c2c2c"/>
+  <rect x="270" y="236" width="580" height="18" fill="#2c2c2c"/>
+  <text x="560" y="240" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">VM ABC-Master · hostname: master (Head Node)</text>
+  <text x="292" y="282" font-size="14" fill="#171717">2 vCPU · 2048 MB RAM · disco IDE 20 GB · ABC GNU/Linux 1.0rev2 (Ubuntu 9.04)</text>
+  <text x="292" y="304" font-size="14" fill="#171717">Kernel 2.6.28-16 · usuario master · zona America/Mexico_City</text>
+  <text x="292" y="336" font-size="15" font-weight="700" fill="#212121">Servicios del clúster:</text>
+  <g font-size="14" fill="#1a1a1a">
     <text x="306" y="360">• DHCP (dhcpd3) — UDP 67 — rango 192.168.0.2-254, filename pxelinux.0</text>
     <text x="306" y="382">• TFTP (in.tftpd /tftpboot) — UDP 69 — pxelinux.0, vmlinuz, initrd</text>
     <text x="306" y="404">• NFS (nfsd, mountd, portmap) — 2049/111 — /node/nfs/node y /home/master</text>
@@ -43,29 +43,29 @@
     <text x="306" y="470">• DNS (bind9) · Ganglia (gmond/gmetad) + Apache — monitoreo</text>
   </g>
   <!-- NICs master -->
-  <rect x="670" y="500" width="160" height="30" rx="6" fill="#fff" stroke="#3949ab"/>
-  <text x="750" y="520" text-anchor="middle" font-size="13" font-weight="700" fill="#283593">eth1 · Adaptador 2</text>
-  <rect x="320" y="500" width="160" height="30" rx="6" fill="#fff" stroke="#3949ab"/>
-  <text x="400" y="520" text-anchor="middle" font-size="13" font-weight="700" fill="#283593">eth0 · Adaptador 1</text>
+  <rect x="670" y="500" width="160" height="30" rx="6" fill="#ffffff" stroke="#2c2c2c"/>
+  <text x="750" y="520" text-anchor="middle" font-size="13" font-weight="700" fill="#212121">eth1 · Adaptador 2</text>
+  <rect x="320" y="500" width="160" height="30" rx="6" fill="#ffffff" stroke="#2c2c2c"/>
+  <text x="400" y="520" text-anchor="middle" font-size="13" font-weight="700" fill="#212121">eth0 · Adaptador 1</text>
 
   <!-- eth1 -> NAT -->
-  <path d="M830 515 L862 515 L862 260 L878 260" fill="none" stroke="#f9a825" stroke-width="3" marker-end="url(#a)"/>
-  <text x="1030" y="320" text-anchor="middle" font-size="13" fill="#e65100">eth1 del maestro: 192.168.118.132 (DHCP)</text><text x="1030" y="338" text-anchor="middle" font-size="13" fill="#e65100">MAC 00:50:56:3A:BC:02</text>
+  <path d="M830 515 L862 515 L862 260 L878 260" fill="none" stroke="#444444" stroke-width="3" marker-end="url(#a)"/>
+  <text x="1030" y="320" text-anchor="middle" font-size="13" fill="#404040">eth1 del maestro: 192.168.118.132 (DHCP)</text><text x="1030" y="338" text-anchor="middle" font-size="13" fill="#404040">MAC 00:50:56:3A:BC:02</text>
 
   <!-- LAN segment switch -->
-  <g filter="url(#s)"><rect x="140" y="610" width="980" height="64" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2.5"/></g>
-  <text x="630" y="640" text-anchor="middle" font-size="19" font-weight="700" fill="#1b5e20">Red interna aislada · Segmento LAN de VMware "ClusterABC"</text>
-  <text x="630" y="662" text-anchor="middle" font-size="15" fill="#2e7d32">192.168.0.0/24 · sin salida al anfitrión ni a Internet · un único servidor DHCP (el maestro)</text>
+  <g filter="url(#s)"><rect x="140" y="610" width="980" height="64" rx="12" fill="#fcfcfc" stroke="#333333" stroke-width="2.5"/></g>
+  <text x="630" y="640" text-anchor="middle" font-size="19" font-weight="700" fill="#252525">Red interna aislada · Segmento LAN de VMware "ClusterABC"</text>
+  <text x="630" y="662" text-anchor="middle" font-size="15" fill="#333333">192.168.0.0/24 · sin salida al anfitrión ni a Internet · un único servidor DHCP (el maestro)</text>
 
   <!-- eth0 -> switch -->
-  <line x1="400" y1="530" x2="400" y2="608" stroke="#2e7d32" stroke-width="3"/>
-  <text x="412" y="578" font-size="13" fill="#1b5e20">192.168.0.1/24 (fija) · 00:50:56:3A:BC:01</text>
+  <line x1="400" y1="530" x2="400" y2="608" stroke="#333333" stroke-width="3"/>
+  <text x="412" y="578" font-size="13" fill="#252525">192.168.0.1/24 (fija) · 00:50:56:3A:BC:01</text>
 
   <!-- Nodes -->
-  <g filter="url(#s)"><rect x="170" y="780" width="420" height="190" rx="14" fill="#fce4ec" stroke="#ad1457" stroke-width="2.5"/></g>
-  <rect x="170" y="780" width="420" height="42" rx="14" fill="#ad1457"/><rect x="170" y="804" width="420" height="18" fill="#ad1457"/>
-  <text x="380" y="808" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">VM ABC-Nodo1 · hostname: node3</text>
-  <g font-size="14" fill="#263238">
+  <g filter="url(#s)"><rect x="170" y="780" width="420" height="190" rx="14" fill="#fcfcfc" stroke="#282828" stroke-width="2.5"/></g>
+  <rect x="170" y="780" width="420" height="42" rx="14" fill="#282828"/><rect x="170" y="804" width="420" height="18" fill="#282828"/>
+  <text x="380" y="808" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">VM ABC-Nodo1 · hostname: node3</text>
+  <g font-size="14" fill="#1a1a1a">
     <text x="190" y="850">1 vCPU · 1024 MB RAM · sin disco duro</text>
     <text x="190" y="872">Arranque: red (PXE) como primera opción</text>
     <text x="190" y="894">eth0 · Adaptador 1 · MAC 00:50:56:3A:BC:11</text>
@@ -73,10 +73,10 @@
     <text x="190" y="938">Raíz / por NFS: 192.168.0.1:/node/nfs/node</text>
     <text x="190" y="960">Kernel 2.6.27-17 cargado por TFTP</text>
   </g>
-  <g filter="url(#s)"><rect x="670" y="780" width="420" height="190" rx="14" fill="#fce4ec" stroke="#ad1457" stroke-width="2.5"/></g>
-  <rect x="670" y="780" width="420" height="42" rx="14" fill="#ad1457"/><rect x="670" y="804" width="420" height="18" fill="#ad1457"/>
-  <text x="880" y="808" text-anchor="middle" font-size="19" font-weight="700" fill="#fff">VM ABC-Nodo2 · hostname: node4</text>
-  <g font-size="14" fill="#263238">
+  <g filter="url(#s)"><rect x="670" y="780" width="420" height="190" rx="14" fill="#fcfcfc" stroke="#282828" stroke-width="2.5"/></g>
+  <rect x="670" y="780" width="420" height="42" rx="14" fill="#282828"/><rect x="670" y="804" width="420" height="18" fill="#282828"/>
+  <text x="880" y="808" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">VM ABC-Nodo2 · hostname: node4</text>
+  <g font-size="14" fill="#1a1a1a">
     <text x="690" y="850">1 vCPU · 1024 MB RAM · sin disco duro</text>
     <text x="690" y="872">Arranque: red (PXE) como primera opción</text>
     <text x="690" y="894">eth0 · Adaptador 1 · MAC 00:50:56:3A:BC:12</text>
@@ -84,44 +84,44 @@
     <text x="690" y="938">Raíz / por NFS: 192.168.0.1:/node/nfs/node</text>
     <text x="690" y="960">Kernel 2.6.27-17 cargado por TFTP</text>
   </g>
-  <line x1="380" y1="674" x2="380" y2="778" stroke="#2e7d32" stroke-width="3"/>
-  <line x1="880" y1="674" x2="880" y2="778" stroke="#2e7d32" stroke-width="3"/>
+  <line x1="380" y1="674" x2="380" y2="778" stroke="#333333" stroke-width="3"/>
+  <line x1="880" y1="674" x2="880" y2="778" stroke="#333333" stroke-width="3"/>
 
   <!-- Protocol flow legend -->
-  <g filter="url(#s)"><rect x="1250" y="320" width="320" height="660" rx="14" fill="#ffffff" stroke="#37474f" stroke-width="2"/></g>
-  <text x="1410" y="354" text-anchor="middle" font-size="19" font-weight="700" fill="#263238">Protocolos y flujo</text>
-  <g font-size="14" fill="#263238">
-    <rect x="1270" y="374" width="16" height="16" fill="#1e88e5"/><text x="1294" y="387" font-weight="700">1. PXE + DHCP (UDP 67/68)</text>
+  <g filter="url(#s)"><rect x="1250" y="320" width="320" height="660" rx="14" fill="#ffffff" stroke="#252525" stroke-width="2"/></g>
+  <text x="1410" y="354" text-anchor="middle" font-size="19" font-weight="700" fill="#1a1a1a">Protocolos y flujo</text>
+  <g font-size="14" fill="#1a1a1a">
+    <rect x="1270" y="374" width="16" height="16" fill="#3f3f3f"/><text x="1294" y="387" font-weight="700">1. PXE + DHCP (UDP 67/68)</text>
     <text x="1294" y="408">La BIOS del nodo (Intel E1000</text>
     <text x="1294" y="426">Boot Agent) pide IP; el maestro</text>
     <text x="1294" y="444">responde IP + "pxelinux.0".</text>
-    <rect x="1270" y="466" width="16" height="16" fill="#8e24aa"/><text x="1294" y="479" font-weight="700">2. TFTP (UDP 69)</text>
+    <rect x="1270" y="466" width="16" height="16" fill="#2e2e2e"/><text x="1294" y="479" font-weight="700">2. TFTP (UDP 69)</text>
     <text x="1294" y="500">Descarga pxelinux.0, la config</text>
     <text x="1294" y="518">pxelinux.cfg/default, vmlinuz</text>
     <text x="1294" y="536">e initrd desde /tftpboot.</text>
-    <rect x="1270" y="558" width="16" height="16" fill="#2e7d32"/><text x="1294" y="571" font-weight="700">3. NFS (2049, portmap 111)</text>
+    <rect x="1270" y="558" width="16" height="16" fill="#333333"/><text x="1294" y="571" font-weight="700">3. NFS (2049, portmap 111)</text>
     <text x="1294" y="592">El nodo monta su raíz / desde</text>
     <text x="1294" y="610">/node/nfs/node y comparte</text>
     <text x="1294" y="628">/home/master con el maestro.</text>
-    <rect x="1270" y="650" width="16" height="16" fill="#ef6c00"/><text x="1294" y="663" font-weight="700">4. SSH (TCP 22)</text>
+    <rect x="1270" y="650" width="16" height="16" fill="#4a4a4a"/><text x="1294" y="663" font-weight="700">4. SSH (TCP 22)</text>
     <text x="1294" y="684">Llaves sin contraseña: el maestro</text>
     <text x="1294" y="702">inicia lamd en cada nodo.</text>
-    <rect x="1270" y="724" width="16" height="16" fill="#c62828"/><text x="1294" y="737" font-weight="700">5. MPI (LAM/MPI 7.1.2)</text>
+    <rect x="1270" y="724" width="16" height="16" fill="#303030"/><text x="1294" y="737" font-weight="700">5. MPI (LAM/MPI 7.1.2)</text>
     <text x="1294" y="758">lamboot ~/clusterhosts arranca</text>
     <text x="1294" y="776">los demonios; mpirun -np 3</text>
     <text x="1294" y="794">reparte pi_mpi entre master,</text>
     <text x="1294" y="812">node3 y node4 (TCP).</text>
-    <rect x="1270" y="834" width="16" height="16" fill="#546e7a"/><text x="1294" y="847" font-weight="700">6. Ganglia (UDP 8649)</text>
+    <rect x="1270" y="834" width="16" height="16" fill="#393939"/><text x="1294" y="847" font-weight="700">6. Ganglia (UDP 8649)</text>
     <text x="1294" y="868">gmond en cada nodo; gmetad y</text>
     <text x="1294" y="886">la web en http://localhost/ganglia</text>
     <text x="1294" y="904">del maestro (Cluster Monitor).</text>
-    <text x="1270" y="944" font-size="13" fill="#546e7a">Acceso de administración: SSH desde</text>
-    <text x="1270" y="962" font-size="13" fill="#546e7a">Windows a 192.168.118.132 por VMnet8.</text>
+    <text x="1270" y="944" font-size="13" fill="#393939">Acceso de administración: SSH desde</text>
+    <text x="1270" y="962" font-size="13" fill="#393939">Windows a 192.168.118.132 por VMnet8.</text>
   </g>
 
   <!-- protocol arrows between switch and nodes -->
   <g font-size="12" font-weight="700">
-    <text x="392" y="706" fill="#1e88e5">PXE/DHCP</text><text x="392" y="724" fill="#8e24aa">TFTP</text><text x="392" y="742" fill="#2e7d32">NFS</text><text x="392" y="760" fill="#ef6c00">SSH · MPI</text>
-    <text x="892" y="706" fill="#1e88e5">PXE/DHCP</text><text x="892" y="724" fill="#8e24aa">TFTP</text><text x="892" y="742" fill="#2e7d32">NFS</text><text x="892" y="760" fill="#ef6c00">SSH · MPI</text>
+    <text x="392" y="706" fill="#3f3f3f">PXE/DHCP</text><text x="392" y="724" fill="#2e2e2e">TFTP</text><text x="392" y="742" fill="#333333">NFS</text><text x="392" y="760" fill="#4a4a4a">SSH · MPI</text>
+    <text x="892" y="706" fill="#3f3f3f">PXE/DHCP</text><text x="892" y="724" fill="#2e2e2e">TFTP</text><text x="892" y="742" fill="#333333">NFS</text><text x="892" y="760" fill="#4a4a4a">SSH · MPI</text>
   </g>
 </svg>
