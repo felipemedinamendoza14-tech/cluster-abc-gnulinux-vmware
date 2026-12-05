@@ -73,6 +73,7 @@ Servicios del maestro:
     │   ├── rc.local.nodos                 → /node/nfs/node/etc/rc.local
     │   └── servicios.sh, dhcp.sh, nodos.sh   evidencias para las capturas
     └── anfitrion/                         herramientas usadas desde Windows
+        ├── cluster.ps1                    arranca / apaga / estado del clúster con un comando
         ├── vnc.py                         cliente VNC mínimo (teclado, ratón y capturas de la VM)
         ├── win.ps1                        trae al frente y captura la ventana de VMware
         ├── crop_summary.py                recorta el resumen de hardware de VMware
@@ -139,6 +140,21 @@ mpicc pi_mpi.c -o pi_mpi -lm
 mpirun -np 1 ./pi_mpi 600000000
 mpirun -np 3 ./pi_mpi 600000000
 ```
+
+## Arrancar y apagar el clúster con un comando
+
+[`scripts/anfitrion/cluster.ps1`](scripts/anfitrion/cluster.ps1) hace todo desde Windows, igual que el `cluster.sh` del repositorio de referencia:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\anfitrion\cluster.ps1 arranca
+```
+
+- `arranca`: enciende el maestro y espera a que responda por SSH. Limpia `~/clusterhosts`, enciende los dos nodos por PXE y espera a que los 3 equipos queden registrados.
+- `estado`: muestra qué VMs están encendidas y el contenido de `~/clusterhosts`.
+- `apaga`: detiene LAM y apaga los nodos y luego el maestro desde el sistema operativo. Si alguna VM sigue encendida después de 60 s, la apaga a la fuerza.
+- `-SinVentana`: arranca las VMs sin abrir la ventana de VMware.
+
+Después de `arranca`, en la terminal del maestro: `lamboot -v ~/clusterhosts`, `lamnodes`, `mpirun -np 3 ./pi_mpi 600000000`.
 
 ## Bitácora de incidencias
 
