@@ -97,8 +97,7 @@ switch ($Accion) {
     if (-not $ok) { exit 1 }
     Write-Host ''
     $ip = Get-IpMaestro
-    # Lista limpia: si el apagado anterior fue forzado, clusterhosts conserva IPs viejas
-    Invoke-Maestro $ip 'lamhalt >/dev/null 2>&1; echo 192.168.0.1 > ~/clusterhosts; chmod 777 ~/clusterhosts' | Out-Null
+    Invoke-Maestro $ip 'lamhalt >/dev/null 2>&1' | Out-Null
     Write-Host "    maestro listo en $ip (red interna 192.168.0.1)"
 
     Write-Paso 'Encendiendo los nodos (arranque por red PXE)'
@@ -106,8 +105,11 @@ switch ($Accion) {
     Start-Sleep -Seconds 15
     Start-Vm 'nodo2'
 
-    Write-Paso 'Esperando a que los dos nodos se registren (~1-2 min)'
-    $ok = Wait-Hasta { [int](Invoke-Maestro $ip 'wc -l < ~/clusterhosts') -ge 3 } 300 'registro de los nodos'
+    # clusterhosts se reconstruye con los nodos que responden por SSH. Asi no importa si
+    # los nodos ya estaban encendidos (no se vuelven a registrar) o si quedaron IPs viejas.
+    $armaLista = 'L=$(mktemp); echo 192.168.0.1 > $L; for i in $(seq 2 20); do ip=192.168.0.$i; ping -c1 -W1 $ip >/dev/null 2>&1 && ssh -o BatchMode=yes -o ConnectTimeout=3 $ip true 2>/dev/null && echo $ip >> $L; done; cp $L ~/clusterhosts; chmod 777 ~/clusterhosts; rm -f $L; wc -l < ~/clusterhosts'
+    Write-Paso 'Esperando a que los dos nodos respondan (~1-2 min)'
+    $ok = Wait-Hasta { [int](Invoke-Maestro $ip $armaLista 60) -ge 3 } 300 'arranque de los nodos'
     Write-Host ''
     Show-Estado
     if ($ok) {
