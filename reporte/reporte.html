@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <title>Reporte Técnico — Clúster Beowulf ABC GNU/Linux</title>
 <style>
-  @page { size: Letter; margin: 25mm 25mm 25mm 25mm; }
+  @page { size: Letter; margin: 25mm 25mm 25mm 25mm;
+    @bottom-center { content: counter(page); font-family: "Times New Roman", Times, serif; font-size: 10.5pt; color: #000; } }
+  @page :first { @bottom-center { content: none; } }
   * { box-sizing: border-box; }
   body { font-family: "Times New Roman", Times, serif; font-size: 11.5pt; color: #000; line-height: 1.4; margin: 0; }
   h1, h2, h3 { color: #000; margin: 0; }
@@ -113,13 +115,13 @@
   bios.bootOrder = "hdd,cdrom"                    bios.bootOrder = "ethernet0"   (PXE primero)
   rtc.diffFromUTC = "0"                           rtc.diffFromUTC = "0"</pre>
 <!--HIPERVISOR_CAPTURAS-->
-<figure><img src="../capturas/30-vmware-3-vms-encendidas.png" alt="VMware"><figcaption><b>Figura 5.</b> VMware Workstation con las tres MVs del clúster (ABC-Master, ABC-Nodo1, ABC-Nodo2) en ejecución; en la consola del maestro se ve el monitor Ganglia con node3, node4 y master.</figcaption></figure>
+<figure><img src="../capturas/30-vmware-3-vms-encendidas.png" alt="VMware"><figcaption><b>Figura 5.</b> VMware Workstation con las tres MVs del clúster (ABC-Master, ABC-Nodo1, ABC-Nodo2) en ejecución, marcadas con el ícono verde en la biblioteca; en la consola del maestro se ve el monitor Ganglia con node4, node3 y master.</figcaption></figure>
 </section>
 
 <!-- ======================= 3.2 INSTALACIÓN ======================= -->
 <section class="page">
 <h3>3.2 Instalación de ABC GNU/Linux en el nodo maestro</h3>
-<p>Se verificó la integridad de la ISO con MD5 antes de usarla. Al arrancar el maestro desde el CD, el menú de ISOLINUX indica que el clúster espera <b>usuario, contraseña y hostname "master"</b>. Se eligió la opción <code>install</code> para instalar el sistema en el disco virtual con el instalador gráfico (Ubiquity).</p>
+<p>Se verificó la integridad de la ISO con MD5 antes de usarla. Al arrancar el maestro desde el CD, el menú de ISOLINUX indica que el clúster espera <b>usuario, contraseña y hostname "master"</b>. Se eligió la opción <code>install</code> para instalar el sistema en el disco virtual con el instalador gráfico (Ubiquity). Al terminar se cambió el orden de arranque del maestro a disco duro y se desconectó la ISO.</p>
 <div class="grid2">
   <figure><img src="../capturas/03-arranque-iso-abc.png"><figcaption><b>Figura 6.</b> Menú de arranque de la ISO de ABC GNU/Linux.</figcaption></figure>
   <figure><img src="../capturas/04-boot-install.png"><figcaption><b>Figura 7.</b> Se teclea <code>install</code> para instalar en disco.</figcaption></figure>
@@ -132,7 +134,6 @@
   <figure><img src="../capturas/11-instalando.png"><figcaption><b>Figura 14.</b> Copia de archivos al disco.</figcaption></figure>
   <figure><img src="../capturas/12-instalacion-completa.png"><figcaption><b>Figura 15.</b> Instalación completada.</figcaption></figure>
 </div>
-<p>Al terminar se cambió el orden de arranque del maestro a disco duro y se desconectó la ISO.</p>
 </section>
 
 <!-- ======================= 3.3 RED Y SERVICIOS ======================= -->
