@@ -200,7 +200,7 @@ exit 0</pre>
 <!-- ======================= 4. MPI ======================= -->
 <section class="page">
 <h2>4. Prueba de cómputo paralelo con MPI</h2>
-<p>Se programó en C el cálculo de π por integración numérica de 4/(1+x²) entre 0 y 1 con la regla del punto medio. El proceso 0 difunde el número de intervalos con <code>MPI_Bcast</code>; cada proceso suma los intervalos que le tocan en reparto cíclico (r, r+p, r+2p, …) y el proceso 0 junta las sumas parciales con <code>MPI_Reduce</code>. Cada proceso imprime su hostname y su IP del clúster, lo que evidencia en qué nodo se ejecutó.</p>
+<p>Se programó en C el cálculo de π por integración numérica de 4/(1+x²) entre 0 y 1 con la regla del punto medio. El proceso 0 difunde el número de intervalos con <code>MPI_Bcast</code>; cada proceso suma los intervalos que le tocan en reparto cíclico (r, r+p, r+2p, …) y el proceso 0 junta las sumas parciales con <code>MPI_Reduce</code>. Cada proceso imprime su hostname y su IP del clúster, lo que evidencia en qué nodo se ejecutó. En la sección 4.4 se prueba una segunda aplicación, la búsqueda de una contraseña por fuerza bruta.</p>
 <div class="note"><i>Implementación MPI.</i> En ABC 1.0rev2, <code>mpicc</code> y <code>mpirun</code> corresponden a LAM/MPI 7.1.2 (también viene Open MPI 1.3, pero su versión no coincide entre el maestro y la imagen de los nodos). Se usó LAM/MPI, que implementa el estándar MPI-2; el código fuente es MPI estándar y compila igual con Open MPI o MPICH.</div>
 <h3>4.1 Código fuente (pi_mpi.c)</h3>
 <pre class="long">{{CODIGO}}</pre>
@@ -222,6 +222,38 @@ mpirun -np 3 ./pi_mpi 600000000   # un proceso por nodo</pre>
   <tr><td>3</td><td>master, node3, node4</td><td>200 000 000</td><td>3.1415926535895773</td><td>2.16×10⁻¹³</td><td>1.828 s</td><td>2.94×</td><td>98 %</td></tr>
 </table>
 <div class="ok">Con tres procesos distribuidos el cálculo fue 2.94 veces más rápido (5.378 s → 1.828 s), con eficiencia de 98 %, muy cerca de la aceleración ideal de 3×. Esto se debe a que el problema es casi totalmente paralelo: solo hay dos comunicaciones (un <code>MPI_Bcast</code> al inicio y un <code>MPI_Reduce</code> al final) frente a 200 millones de iteraciones por proceso. Los tres resultados parciales (≈1.0471975) suman π con un error del orden de 10⁻¹³; la pequeña diferencia con 1 proceso se debe al distinto orden de las sumas de punto flotante.</div>
+</section>
+
+<!-- ======================= 4.4 FUERZA BRUTA ======================= -->
+<section class="page">
+<h3>4.4 Segunda aplicación: búsqueda de una contraseña por fuerza bruta</h3>
+<p>Para probar el clúster con un problema distinto se programó <code>fuerza_mpi.c</code>, que recupera una contraseña de 1 a 6 letras minúsculas probando todas las combinaciones posibles (a, b, …, z, aa, ab, …, zzzzzz), 321 272 406 en total. El proceso 0 recibe la contraseña, calcula su huella con la función hash FNV-1a de 64 bits y difunde solo la huella con <code>MPI_Bcast</code>, de modo que ningún proceso conoce la contraseña. Cada proceso genera candidatos, les calcula la huella y la compara con la buscada.</p>
+<p>El espacio de búsqueda se corta en bloques de un millón de candidatos. En cada ronda el proceso p prueba el bloque r·n + p, y al terminar la ronda todos comparan resultados con <code>MPI_Allreduce</code>: en cuanto uno encuentra la contraseña, todos se detienen. A diferencia del cálculo de π, aquí los procesos sí se comunican durante el cálculo, una vez por ronda.</p>
+<pre>mpicc fuerza_mpi.c -o fuerza_mpi
+mpirun -np 1 ./fuerza_mpi zorros
+mpirun -np 3 ./fuerza_mpi zorros
+mpirun -np 4 ./fuerza_mpi zorros   # 2 procesos en master (2 CPU) y 1 en cada nodo</pre>
+<p>Salida en la terminal del maestro con 4 procesos:</p>
+<pre>Huella a romper (FNV-1a 64 bits): ef44af450c94e6c2
+Espacio de busqueda: 321272406 combinaciones (a ... zzzzzz) entre 4 procesos
+--------------------------------------------------------------
+Proceso 0 de 4 en master   (192.168.0.1):   79099361 combinaciones probadas, 3.621 s   &lt;-- LA ENCONTRO
+Proceso 1 de 4 en node3    (192.168.0.3):   80000000 combinaciones probadas, 3.633 s
+Proceso 2 de 4 en node4    (192.168.0.4):   80000000 combinaciones probadas, 3.633 s
+Proceso 3 de 4 en master   (192.168.0.1):   80000000 combinaciones probadas, 3.634 s
+--------------------------------------------------------------
+Contrasena encontrada: "zorros"  (combinacion numero 316099361)
+Combinaciones probadas en total: 319099361   Procesos = 4
+Tiempo total = 3.627 s   (88.0 millones de combinaciones por segundo)</pre>
+<table>
+  <tr><th>Procesos</th><th>Nodos</th><th>Combinaciones probadas</th><th>Encontró la contraseña</th><th>Tiempo</th><th>Aceleración</th><th>Eficiencia</th></tr>
+  <tr><td>1</td><td>master</td><td>316 099 361</td><td>master</td><td>11.648 s</td><td>1.00×</td><td>100 %</td></tr>
+  <tr><td>3</td><td>master, node3, node4</td><td>317 099 361</td><td>node3</td><td>4.496 s</td><td>2.59×</td><td>86 %</td></tr>
+  <tr><td>4</td><td>master (2), node3, node4</td><td>319 099 361</td><td>master</td><td>3.627 s</td><td>3.21×</td><td>80 %</td></tr>
+</table>
+<p>La contraseña «zorros» está casi al final del orden alfabético (combinación 316 099 361), por lo que obliga a recorrer prácticamente todo el espacio. Con 4 procesos la búsqueda fue 3.21 veces más rápida que con uno. La eficiencia es menor que en el cálculo de π por dos razones: en cada ronda todos los procesos se esperan en <code>MPI_Allreduce</code>, y cuando uno encuentra la contraseña los demás terminan su bloque antes de enterarse, por eso se prueban algunas combinaciones de más (319 millones contra los 316 millones necesarios). Aun así, el reparto entre los tres equipos reduce el tiempo de forma clara.</p>
+<h3>4.5 Código fuente (fuerza_mpi.c)</h3>
+<pre class="long">{{CODIGO2}}</pre>
 </section>
 
 <!-- ======================= 5. BITÁCORA ======================= -->

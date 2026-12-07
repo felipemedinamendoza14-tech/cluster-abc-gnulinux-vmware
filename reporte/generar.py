@@ -14,6 +14,8 @@ plantilla = open(os.path.join(AQUI, 'reporte.html'), encoding='utf-8').read()
 
 codigo = open(os.path.join(RAIZ, 'pi_mpi.c'), encoding='utf-8').read()
 plantilla = plantilla.replace('{{CODIGO}}', html.escape(codigo.rstrip()))
+codigo2 = open(os.path.join(RAIZ, 'fuerza_mpi.c'), encoding='utf-8').read()
+plantilla = plantilla.replace('{{CODIGO2}}', html.escape(codigo2.rstrip()))
 
 conclusion = '</p><p>'.join(html.escape(p) for p in datos.pop('CONCLUSION').split('\n\n'))
 plantilla = plantilla.replace('{{CONCLUSION}}', conclusion)
