@@ -59,6 +59,7 @@ Servicios del maestro:
 ```
 ├── Reporte-Practica-4.2-Cluster-ABC.pdf   reporte técnico final
 ├── pi_mpi.c                               programa MPI (cálculo de π)
+├── fuerza_mpi.c                           programa MPI (búsqueda de contraseña por fuerza bruta)
 ├── capturas/                              evidencias numeradas (00-30)
 ├── reporte/
 │   ├── reporte.html                       plantilla del reporte
